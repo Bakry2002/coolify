@@ -1,0 +1,19 @@
+# documentation: https://hushlogs.com/install
+# slogan: Watches your Docker containers and sends one plain-English alert when one crashes or starts throwing errors.
+# category: monitoring
+# tags: monitoring,alerts,logs,docker,errors,ai,crash,slack,discord,telegram
+# logo: svgs/hush-agent.svg
+
+services:
+  hush-agent:
+    image: ghcr.io/bakry2002/quietlogs-agent:0.4.3
+    environment:
+      # Your API key from https://hushlogs.com (Settings > API keys).
+      - QUIETLOGS_API_KEY=${QUIETLOGS_API_KEY:?}
+      - QUIETLOGS_ENDPOINT=${QUIETLOGS_ENDPOINT:-https://blissful-cod-10.convex.site}
+      # Optional: only these containers (comma separated). Empty = every container on the server.
+      - QUIETLOGS_CONTAINERS=${QUIETLOGS_CONTAINERS:-}
+      # Optional: "metadata" sends no log text, only error types and counts.
+      - QUIETLOGS_SEND=${QUIETLOGS_SEND:-errors}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
